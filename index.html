@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Quiz Arena: quiz de programação com ranking</title>
+  <meta name="description" content="Jogo de perguntas de JavaScript, Python, SQL e HTML/CSS para iniciantes, com vidas, combo, poderes, conquistas e ranking online.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ctext x='16' y='22' font-family='monospace' font-weight='700' font-size='15' fill='%23facc15' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="fundo" aria-hidden="true"></div>
+
+  <header class="barra-topo">
+    <button class="logo" data-ir="menu" aria-label="Voltar ao menu"><span>&lt;/&gt;</span> Code Quiz <b>Arena</b></button>
+    <div class="topo-direita">
+      <button id="btn-perfil" class="chip" data-ir="perfil" title="Seu perfil">
+        <span id="chip-nivel">Nv 1</span>
+        <span class="mini-xp"><span id="chip-xp"></span></span>
+      </button>
+      <button id="btn-som" class="chip" title="Ligar/desligar som" aria-label="Som">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= MENU ================= -->
+    <section id="tela-menu" class="tela">
+      <div class="hero">
+        <h1>Teste seu código.<br><span class="destaque">Suba no ranking.</span></h1>
+        <p class="muted">Perguntas de programação para iniciantes, com vidas, combo, poderes e ranking online.</p>
+      </div>
+
+      <form id="form-jogo" class="cartao" autocomplete="off">
+        <label for="apelido">Seu apelido no ranking</label>
+        <input id="apelido" maxlength="16" placeholder="Ex.: Isaac" required>
+        <p id="erro-apelido" class="erro-campo" aria-live="polite"></p>
+
+        <h3>1. Escolha a linguagem</h3>
+        <div id="lista-linguagens" class="grade-opcoes"></div>
+
+        <h3>2. Escolha o modo</h3>
+        <div id="lista-modos" class="grade-opcoes modos"></div>
+
+        <button class="btn btn-grande" type="submit" id="btn-jogar">▶ Jogar</button>
+        <p id="status-online" class="muted pequeno"></p>
+      </form>
+
+      <div class="atalhos">
+        <button class="btn btn-sec" data-ir="ranking">🏆 Ranking</button>
+        <button class="btn btn-sec" data-ir="perfil">🎖️ Conquistas</button>
+        <button class="btn btn-sec" data-ir="como">❓ Como jogar</button>
+      </div>
+    </section>
+
+    <!-- ================= JOGO ================= -->
+    <section id="tela-jogo" class="tela" hidden>
+      <div class="hud">
+        <div id="hud-vidas" class="vidas" aria-label="Vidas"></div>
+        <div class="hud-centro">
+          <span id="hud-progresso"></span>
+          <span id="hud-tag" class="tag"></span>
+        </div>
+        <div class="hud-pontos"><span id="hud-pontos">0</span><small>pts</small></div>
+      </div>
+
+      <div class="barra"><div id="barra-tempo"></div></div>
+      <div id="hud-relogio" class="relogio" hidden></div>
+
+      <div class="cartao pergunta-card">
+        <div class="linha-combo">
+          <span id="hud-nivel" class="nivel"></span>
+          <span id="hud-combo" class="combo"></span>
+        </div>
+        <h2 id="texto-pergunta"></h2>
+        <pre id="codigo" hidden><code></code></pre>
+        <div id="opcoes" class="opcoes"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="btn-proxima" class="btn" hidden>Próxima ➜</button>
+      </div>
+
+      <div class="poderes">
+        <button class="poder" data-poder="meio" title="Elimina 2 alternativas erradas (vale metade)">✂️ 50/50</button>
+        <button class="poder" data-poder="tempo" title="+10 segundos nesta pergunta">⏱️ +10s</button>
+        <button class="poder" data-poder="pular" title="Pula sem perder vida nem combo">⏭️ Pular</button>
+      </div>
+      <button id="btn-desistir" class="btn-link">Desistir da partida</button>
+    </section>
+
+    <!-- ================= FIM ================= -->
+    <section id="tela-fim" class="tela" hidden>
+      <div class="cartao centro">
+        <div id="fim-emoji" class="emoji-grande"></div>
+        <h2 id="fim-titulo"></h2>
+        <p id="fim-sub" class="muted"></p>
+        <div class="placar">
+          <div><strong id="fim-pontos">0</strong><span>pontos</span></div>
+          <div><strong id="fim-acertos">0</strong><span>acertos</span></div>
+          <div><strong id="fim-combo">0</strong><span>combo máx.</span></div>
+        </div>
+        <div id="fim-online" class="caixa-info"></div>
+        <div id="fim-xp" class="xp-ganho"></div>
+        <div id="fim-conquistas" class="conquistas-novas"></div>
+        <div class="botoes">
+          <button id="btn-de-novo" class="btn">↻ Jogar de novo</button>
+          <button class="btn btn-sec" data-ir="ranking">🏆 Ver ranking</button>
+          <button class="btn btn-sec" data-ir="menu">Menu</button>
+        </div>
+      </div>
+      <div id="fim-revisao-box" class="cartao">
+        <h3>📚 Revise o que você errou</h3>
+        <div id="fim-revisao"></div>
+      </div>
+    </section>
+
+    <!-- ================= RANKING ================= -->
+    <section id="tela-ranking" class="tela" hidden>
+      <div class="cartao">
+        <h2>🏆 Ranking</h2>
+        <div class="filtros">
+          <select id="rank-modo" aria-label="Modo"></select>
+          <select id="rank-ling" aria-label="Linguagem"></select>
+        </div>
+        <p id="rank-status" class="muted pequeno"></p>
+        <ol id="rank-lista" class="ranking"></ol>
+        <h3>Seus recordes neste celular/computador</h3>
+        <ol id="rank-local" class="ranking"></ol>
+        <button class="btn btn-sec" data-ir="menu">Voltar</button>
+      </div>
+    </section>
+
+    <!-- ================= PERFIL ================= -->
+    <section id="tela-perfil" class="tela" hidden>
+      <div class="cartao">
+        <h2>🎖️ Seu perfil</h2>
+        <div class="perfil-topo">
+          <div class="nivel-grande" id="perfil-nivel">1</div>
+          <div class="perfil-xp">
+            <p id="perfil-xp-texto"></p>
+            <div class="barra"><div id="perfil-xp-barra"></div></div>
+            <p class="muted pequeno" id="perfil-stats"></p>
+          </div>
+        </div>
+        <h3>Conquistas</h3>
+        <div id="perfil-conquistas" class="grade-conquistas"></div>
+        <h3>Últimas partidas</h3>
+        <ul id="perfil-historico" class="historico"></ul>
+        <button class="btn btn-sec" data-ir="menu">Voltar</button>
+      </div>
+    </section>
+
+    <!-- ================= COMO JOGAR ================= -->
+    <section id="tela-como" class="tela" hidden>
+      <div class="cartao texto">
+        <h2>❓ Como jogar</h2>
+        <h3>Modos</h3>
+        <ul>
+          <li><b>Clássico:</b> 10 perguntas, 3 vidas e 20 segundos por pergunta. A dificuldade sobe ao longo da partida.</li>
+          <li><b>Sobrevivência:</b> perguntas sem fim (15s cada) até acabarem suas 3 vidas.</li>
+          <li><b>Relâmpago:</b> 60 segundos no total. Responda o máximo que conseguir. Errar não tira vida, mas zera o combo.</li>
+        </ul>
+        <h3>Pontos</h3>
+        <ul>
+          <li>Fácil vale 100, médio vale 150 e difícil vale 200.</li>
+          <li>Responder rápido dá bônus de até +50%.</li>
+          <li><b>Combo:</b> 3 seguidas dão x1,5, 5 seguidas dão x2 e 8 seguidas dão x3.</li>
+        </ul>
+        <h3>Poderes (1 de cada por partida)</h3>
+        <ul>
+          <li>✂️ <b>50/50:</b> elimina 2 alternativas erradas, mas a pergunta vale metade.</li>
+          <li>⏱️ <b>+10s:</b> mais tempo na pergunta atual (não vale no Relâmpago).</li>
+          <li>⏭️ <b>Pular:</b> pula sem perder vida nem combo.</li>
+        </ul>
+        <h3>Atalhos</h3>
+        <p>Teclas <kbd>1</kbd> a <kbd>4</kbd> respondem, <kbd>Enter</kbd> avança e <kbd>Q</kbd>, <kbd>W</kbd> e <kbd>E</kbd> usam os poderes.</p>
+        <h3>Ranking justo</h3>
+        <p>As perguntas de cada partida são sorteadas pelo servidor, que refaz a partida e recalcula os pontos. Por isso só valem pontuações conquistadas jogando.</p>
+        <button class="btn btn-sec" data-ir="menu">Voltar</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    Feito por <a href="https://github.com/isaac-andrade07" target="_blank" rel="noopener">Isaac Andrade</a> ·
+    <a href="https://github.com/isaac-andrade07/code-quiz-arena" target="_blank" rel="noopener">código no GitHub</a>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/motor.js"></script>
+  <script src="js/som.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
