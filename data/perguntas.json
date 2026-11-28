@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "js01",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "Qual é o resultado desta comparação?",
+  "opcoes": [
+   "true",
+   "false",
+   "undefined",
+   "Erro"
+  ],
+  "correta": 1,
+  "explicacao": "=== compara valor E tipo. Número e string são tipos diferentes, então dá false.",
+  "codigo": "1 === \"1\""
+ },
+ {
+  "id": "js02",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "Qual é o resultado desta comparação com ==?",
+  "opcoes": [
+   "true",
+   "false",
+   "NaN",
+   "Erro"
+  ],
+  "correta": 0,
+  "explicacao": "== converte os tipos antes de comparar, por isso \"1\" vira 1 e o resultado é true.",
+  "codigo": "1 == \"1\""
+ },
+ {
+  "id": "js03",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "Qual declaração NÃO permite reatribuir a variável?",
+  "opcoes": [
+   "var",
+   "let",
+   "const",
+   "Todas permitem"
+  ],
+  "correta": 2,
+  "explicacao": "const impede reatribuição. (Mas o conteúdo de um objeto const ainda pode mudar!)"
+ },
+ {
+  "id": "js04",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "O que aparece no console?",
+  "opcoes": [
+   "\"null\"",
+   "\"undefined\"",
+   "\"object\"",
+   "\"number\""
+  ],
+  "correta": 2,
+  "explicacao": "typeof null retorna \"object\". É um bug histórico da linguagem que nunca foi corrigido.",
+  "codigo": "console.log(typeof null);"
+ },
+ {
+  "id": "js05",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "Qual o resultado?",
+  "opcoes": [
+   "8",
+   "\"53\"",
+   "NaN",
+   "Erro"
+  ],
+  "correta": 1,
+  "explicacao": "Com uma string no meio, o + concatena. O 3 vira texto e o resultado é \"53\".",
+  "codigo": "\"5\" + 3"
+ },
+ {
+  "id": "js06",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "Qual o resultado desta subtração?",
+  "opcoes": [
+   "2",
+   "\"53\"",
+   "NaN",
+   "\"2\""
+  ],
+  "correta": 0,
+  "explicacao": "O - só funciona com números, então \"5\" é convertido e o resultado é 2.",
+  "codigo": "\"5\" - 3"
+ },
+ {
+  "id": "js07",
+  "linguagem": "javascript",
+  "nivel": 1,
+  "pergunta": "Qual destes valores é considerado falsy?",
+  "opcoes": [
+   "\"0\"",
+   "[]",
+   "0",
+   "\"false\""
+  ],
+  "correta": 2,
+  "explicacao": "O número 0 é falsy. Já \"0\", \"false\" e [] são truthy."
+ },
+ {
+  "id": "js08",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "O que este código retorna?",
+  "opcoes": [
+   "[1, 2, 3]",
+   "[2, 4, 6]",
+   "12",
+   "undefined"
+  ],
+  "correta": 1,
+  "explicacao": "map cria um NOVO array aplicando a função em cada item.",
+  "codigo": "[1, 2, 3].map(n => n * 2)"
+ },
+ {
+  "id": "js09",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "Qual método retorna só os itens que passam em um teste?",
+  "opcoes": [
+   "map",
+   "forEach",
+   "filter",
+   "reduce"
+  ],
+  "correta": 2,
+  "explicacao": "filter mantém apenas os itens em que a função retorna true."
+ },
+ {
+  "id": "js10",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "Qual o resultado?",
+  "opcoes": [
+   "10",
+   "[1, 2, 3, 4]",
+   "4",
+   "0"
+  ],
+  "correta": 0,
+  "explicacao": "reduce acumula os valores: 0 + 1 + 2 + 3 + 4 = 10.",
+  "codigo": "[1, 2, 3, 4].reduce((soma, n) => soma + n, 0)"
+ },
+ {
+  "id": "js11",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "Como acessar a cidade sem erro se 'endereco' puder não existir?",
+  "opcoes": [
+   "user.endereco.cidade",
+   "user?.endereco?.cidade",
+   "user[endereco][cidade]",
+   "user->endereco->cidade"
+  ],
+  "correta": 1,
+  "explicacao": "O optional chaining (?.) devolve undefined em vez de quebrar o código."
+ },
+ {
+  "id": "js12",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "Quanto vale 'nome' depois da desestruturação?",
+  "opcoes": [
+   "\"Ana\"",
+   "20",
+   "undefined",
+   "{ nome: \"Ana\" }"
+  ],
+  "correta": 0,
+  "explicacao": "A desestruturação pega a propriedade de mesmo nome do objeto.",
+  "codigo": "const { nome } = { nome: \"Ana\", idade: 20 };"
+ },
+ {
+  "id": "js13",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "O que o spread faz aqui?",
+  "opcoes": [
+   "Soma os arrays",
+   "Junta os itens de a e b em um novo array",
+   "Compara a e b",
+   "Gera erro"
+  ],
+  "correta": 1,
+  "explicacao": "O spread (...) espalha os itens, criando um novo array com tudo junto.",
+  "codigo": "const c = [...a, ...b];"
+ },
+ {
+  "id": "js14",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "Qual destas é uma arrow function válida?",
+  "opcoes": [
+   "const dobro = n => n * 2;",
+   "const dobro = n -> n * 2;",
+   "function => dobro(n)",
+   "const dobro(n) = n * 2;"
+  ],
+  "correta": 0,
+  "explicacao": "Arrow functions usam =>. Com um parâmetro e uma expressão, nem precisa de parênteses ou return."
+ },
+ {
+  "id": "js15",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "O que a função retorna se for chamada sem argumento?",
+  "opcoes": [
+   "\"Olá, undefined\"",
+   "\"Olá, visitante\"",
+   "\"Olá, \"",
+   "Erro"
+  ],
+  "correta": 1,
+  "explicacao": "O parâmetro padrão é usado quando o argumento não é passado.",
+  "codigo": "function ola(nome = \"visitante\") {\n  return `Olá, ${nome}`;\n}\nola();"
+ },
+ {
+  "id": "js16",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "O que é exibido?",
+  "opcoes": [
+   "null",
+   "0",
+   "undefined",
+   "\"\""
+  ],
+  "correta": 2,
+  "explicacao": "Uma função sem return devolve undefined.",
+  "codigo": "function f() {}\nconsole.log(f());"
+ },
+ {
+  "id": "js17",
+  "linguagem": "javascript",
+  "nivel": 2,
+  "pergunta": "Qual é a vantagem principal de uma função pura?",
+  "opcoes": [
+   "Roda mais rápido sempre",
+   "Mesma entrada gera sempre a mesma saída, sem efeitos colaterais",
+   "Pode alterar variáveis globais",
+   "Não precisa de parâmetros"
+  ],
+  "correta": 1,
+  "explicacao": "Funções puras são previsíveis e fáceis de testar, por isso a lógica deste quiz foi feita assim!"
+ },
+ {
+  "id": "js18",
+  "linguagem": "javascript",
+  "nivel": 3,
+  "pergunta": "Em que ordem os números aparecem?",
+  "opcoes": [
+   "1, 2, 3",
+   "1, 3, 2",
+   "2, 1, 3",
+   "3, 2, 1"
+  ],
+  "correta": 1,
+  "explicacao": "O setTimeout vai para a fila e só roda depois do código síncrono, mesmo com 0 ms.",
+  "codigo": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nconsole.log(3);"
+ },
+ {
+  "id": "js19",
+  "linguagem": "javascript",
+  "nivel": 3,
+  "pergunta": "Para que serve o await?",
+  "opcoes": [
+   "Pausar o navegador inteiro",
+   "Esperar uma Promise resolver dentro de uma função async",
+   "Criar uma nova thread",
+   "Repetir uma função"
+  ],
+  "correta": 1,
+  "explicacao": "await espera a Promise sem travar a página, e só funciona dentro de funções async."
+ },
+ {
+  "id": "js20",
+  "linguagem": "javascript",
+  "nivel": 3,
+  "pergunta": "O que fetch() retorna?",
+  "opcoes": [
+   "Os dados em JSON",
+   "Uma Promise",
+   "Uma string",
+   "Um array"
+  ],
+  "correta": 1,
+  "explicacao": "fetch retorna uma Promise de Response. Depois você usa .json() (outra Promise) para ler os dados."
+ },
+ {
+  "id": "js21",
+  "linguagem": "javascript",
+  "nivel": 3,
+  "pergunta": "Como tratar erro em código com await?",
+  "opcoes": [
+   "if (erro)",
+   "try { ... } catch (e) { ... }",
+   "await.catch",
+   "Não tem como"
+  ],
+  "correta": 1,
+  "explicacao": "Com async/await o jeito mais claro é envolver o código em try/catch."
+ },
+ {
+  "id": "py01",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Qual é o resultado?",
+  "opcoes": [
+   "3.5",
+   "3",
+   "4",
+   "Erro"
+  ],
+  "correta": 1,
+  "explicacao": "// é a divisão inteira: descarta a parte decimal. 7 // 2 = 3.",
+  "codigo": "print(7 // 2)"
+ },
+ {
+  "id": "py02",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Qual é o resultado desta operação?",
+  "opcoes": [
+   "3",
+   "3.5",
+   "1",
+   "0"
+  ],
+  "correta": 2,
+  "explicacao": "% devolve o resto da divisão. 7 dividido por 2 sobra 1.",
+  "codigo": "print(7 % 2)"
+ },
+ {
+  "id": "py03",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Qual o tipo de input() quando o usuário digita 10?",
+  "opcoes": [
+   "int",
+   "float",
+   "str",
+   "bool"
+  ],
+  "correta": 2,
+  "explicacao": "input() sempre retorna texto (str). Para usar como número, converta com int(idade).",
+  "codigo": "idade = input(\"Idade: \")"
+ },
+ {
+  "id": "py04",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "O que é exibido?",
+  "opcoes": [
+   "8",
+   "53",
+   "Erro",
+   "\"5 3\""
+  ],
+  "correta": 1,
+  "explicacao": "Com duas strings, o + junta os textos: \"5\" + \"3\" vira \"53\".",
+  "codigo": "print(\"5\" + \"3\")"
+ },
+ {
+  "id": "py05",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "O que acontece ao rodar este código?",
+  "opcoes": [
+   "8",
+   "53",
+   "TypeError",
+   "None"
+  ],
+  "correta": 2,
+  "explicacao": "Python não mistura str com int automaticamente. Use int(\"5\") + 3 ou \"5\" + str(3).",
+  "codigo": "print(\"5\" + 3)"
+ },
+ {
+  "id": "py06",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Qual destes valores é considerado falso (falsy)?",
+  "opcoes": [
+   "\"0\"",
+   "[0]",
+   "0",
+   "\" \""
+  ],
+  "correta": 2,
+  "explicacao": "O número 0 é falsy. Já \"0\", \" \" e [0] não estão vazios, então são verdadeiros."
+ },
+ {
+  "id": "py07",
+  "linguagem": "python",
+  "nivel": 2,
+  "pergunta": "Qual o resultado?",
+  "opcoes": [
+   "10",
+   "30",
+   "IndexError",
+   "-1"
+  ],
+  "correta": 1,
+  "explicacao": "Índices negativos contam a partir do fim: -1 é o último item.",
+  "codigo": "nums = [10, 20, 30]\nprint(nums[-1])"
+ },
+ {
+  "id": "py08",
+  "linguagem": "python",
+  "nivel": 2,
+  "pergunta": "O que este fatiamento retorna?",
+  "opcoes": [
+   "['a', 'b', 'c']",
+   "['b', 'c']",
+   "['b', 'c', 'd']",
+   "['c']"
+  ],
+  "correta": 1,
+  "explicacao": "O fatiamento [início:fim] inclui o início e NÃO inclui o fim: posições 1 e 2.",
+  "codigo": "letras = ['a', 'b', 'c', 'd']\nprint(letras[1:3])"
+ },
+ {
+  "id": "py09",
+  "linguagem": "python",
+  "nivel": 2,
+  "pergunta": "Qual método adiciona um item no final da lista?",
+  "opcoes": [
+   "add()",
+   "push()",
+   "append()",
+   "insert_end()"
+  ],
+  "correta": 2,
+  "explicacao": "lista.append(item) adiciona no final. (push é do JavaScript!)"
+ },
+ {
+  "id": "py10",
+  "linguagem": "python",
+  "nivel": 2,
+  "pergunta": "Qual o resultado desta list comprehension?",
+  "opcoes": [
+   "[0, 2, 4]",
+   "[2, 4, 6]",
+   "[0, 1, 2]",
+   "6"
+  ],
+  "correta": 0,
+  "explicacao": "range(3) gera 0, 1 e 2. Cada um multiplicado por 2 dá [0, 2, 4].",
+  "codigo": "print([n * 2 for n in range(3)])"
+ },
+ {
+  "id": "py11",
+  "linguagem": "python",
+  "nivel": 2,
+  "pergunta": "Como pegar a idade sem erro se a chave puder não existir?",
+  "opcoes": [
+   "pessoa[\"idade\"]",
+   "pessoa.get(\"idade\")",
+   "pessoa.idade",
+   "pessoa->\"idade\""
+  ],
+  "correta": 1,
+  "explicacao": ".get() devolve None (ou um valor padrão) em vez de lançar KeyError.",
+  "codigo": "pessoa = {\"nome\": \"Ana\"}"
+ },
+ {
+  "id": "py12",
+  "linguagem": "python",
+  "nivel": 2,
+  "pergunta": "Qual estrutura NÃO pode ser alterada depois de criada?",
+  "opcoes": [
+   "list",
+   "dict",
+   "set",
+   "tuple"
+  ],
+  "correta": 3,
+  "explicacao": "A tupla é imutável: depois de criada, não dá para adicionar, remover ou trocar itens."
+ },
+ {
+  "id": "py13",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Qual o resultado?",
+  "opcoes": [
+   "python",
+   "Python",
+   "PYTHON",
+   "Erro"
+  ],
+  "correta": 2,
+  "explicacao": ".upper() devolve uma nova string toda em maiúsculas.",
+  "codigo": "nome = \"python\"\nprint(nome.upper())"
+ },
+ {
+  "id": "py14",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "O que a f-string exibe?",
+  "opcoes": [
+   "Olá, {nome}!",
+   "Olá, Isaac!",
+   "f\"Olá, Isaac!\"",
+   "Erro"
+  ],
+  "correta": 1,
+  "explicacao": "Com o f antes das aspas, o que estiver entre chaves é substituído pelo valor da variável.",
+  "codigo": "nome = \"Isaac\"\nprint(f\"Olá, {nome}!\")"
+ },
+ {
+  "id": "py15",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Quais números este loop imprime?",
+  "opcoes": [
+   "1, 2, 3, 4",
+   "0, 1, 2, 3",
+   "1, 2, 3",
+   "1, 4"
+  ],
+  "correta": 2,
+  "explicacao": "range(1, 4) começa em 1 e para ANTES do 4: 1, 2 e 3.",
+  "codigo": "for i in range(1, 4):\n    print(i)"
+ },
+ {
+  "id": "py16",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "O que o split() retorna aqui?",
+  "opcoes": [
+   "\"abc\"",
+   "['a', 'b', 'c']",
+   "('a', 'b', 'c')",
+   "['a,b,c']"
+  ],
+  "correta": 1,
+  "explicacao": "split quebra a string no separador e devolve uma lista.",
+  "codigo": "print(\"a,b,c\".split(\",\"))"
+ },
+ {
+  "id": "py17",
+  "linguagem": "python",
+  "nivel": 1,
+  "pergunta": "Para que serve o break dentro de um loop?",
+  "opcoes": [
+   "Pular para a próxima volta",
+   "Encerrar o loop na hora",
+   "Pausar o programa",
+   "Reiniciar o loop"
+  ],
+  "correta": 1,
+  "explicacao": "break sai do loop imediatamente. Para pular só a volta atual, use continue."
+ },
+ {
+  "id": "py18",
+  "linguagem": "python",
+  "nivel": 3,
+  "pergunta": "O que a função retorna se for chamada sem argumento?",
+  "opcoes": [
+   "Olá, None",
+   "Olá, visitante",
+   "Olá, ",
+   "TypeError"
+  ],
+  "correta": 1,
+  "explicacao": "O valor padrão do parâmetro é usado quando o argumento não é passado.",
+  "codigo": "def ola(nome=\"visitante\"):\n    return f\"Olá, {nome}\"\n\nprint(ola())"
+ },
+ {
+  "id": "py19",
+  "linguagem": "python",
+  "nivel": 3,
+  "pergunta": "O que é exibido?",
+  "opcoes": [
+   "5",
+   "None",
+   "0",
+   "Erro"
+  ],
+  "correta": 1,
+  "explicacao": "Sem return, a função devolve None. Faltou escrever return a + b!",
+  "codigo": "def soma(a, b):\n    a + b\n\nprint(soma(2, 3))"
+ },
+ {
+  "id": "py20",
+  "linguagem": "python",
+  "nivel": 3,
+  "pergunta": "Qual destas é uma lambda válida que dobra um número?",
+  "opcoes": [
+   "lambda n: n * 2",
+   "lambda(n) => n * 2",
+   "def lambda n: n * 2",
+   "n -> n * 2"
+  ],
+  "correta": 0,
+  "explicacao": "A sintaxe é lambda parâmetros: expressão. Útil para funções curtinhas."
+ },
+ {
+  "id": "py21",
+  "linguagem": "python",
+  "nivel": 3,
+  "pergunta": "Como tratar um erro sem o programa quebrar?",
+  "opcoes": [
+   "if erro:",
+   "try: ... except ValueError: ...",
+   "catch (e) { ... }",
+   "Não tem como"
+  ],
+  "correta": 1,
+  "explicacao": "Em Python usamos try/except. Aqui o erro seria ValueError, porque \"abc\" não é número.",
+  "codigo": "numero = int(\"abc\")"
+ },
+ {
+  "id": "sq01",
+  "linguagem": "sql",
+  "nivel": 1,
+  "pergunta": "Qual comando busca dados de uma tabela?",
+  "opcoes": [
+   "GET",
+   "SELECT",
+   "FETCH",
+   "SHOW"
+  ],
+  "correta": 1,
+  "explicacao": "SELECT é o comando de consulta: SELECT colunas FROM tabela."
+ },
+ {
+  "id": "sq02",
+  "linguagem": "sql",
+  "nivel": 1,
+  "pergunta": "O que o * significa aqui?",
+  "opcoes": [
+   "Multiplicação",
+   "Todas as colunas",
+   "Todas as tabelas",
+   "Nenhuma coluna"
+  ],
+  "correta": 1,
+  "explicacao": "O * traz todas as colunas da tabela.",
+  "codigo": "SELECT * FROM clientes;"
+ },
+ {
+  "id": "sq03",
+  "linguagem": "sql",
+  "nivel": 1,
+  "pergunta": "Qual cláusula filtra as linhas do resultado?",
+  "opcoes": [
+   "ORDER BY",
+   "WHERE",
+   "GROUP BY",
+   "FROM"
+  ],
+  "correta": 1,
+  "explicacao": "WHERE filtra linhas: SELECT * FROM pedidos WHERE valor > 100."
+ },
+ {
+  "id": "sq04",
+  "linguagem": "sql",
+  "nivel": 1,
+  "pergunta": "Como ordenar do maior para o menor valor?",
+  "opcoes": [
+   "ORDER BY valor ASC",
+   "ORDER BY valor DESC",
+   "SORT valor DOWN",
+   "ORDER valor MAX"
+  ],
+  "correta": 1,
+  "explicacao": "DESC = decrescente. ASC (o padrão) = crescente."
+ },
+ {
+  "id": "sq05",
+  "linguagem": "sql",
+  "nivel": 1,
+  "pergunta": "Qual comando adiciona uma nova linha na tabela?",
+  "opcoes": [
+   "ADD",
+   "INSERT INTO",
+   "UPDATE",
+   "CREATE ROW"
+  ],
+  "correta": 1,
+  "explicacao": "INSERT INTO tabela (colunas) VALUES (valores)."
+ },
+ {
+  "id": "sq06",
+  "linguagem": "sql",
+  "nivel": 2,
+  "pergunta": "O que acontece com este UPDATE?",
+  "opcoes": [
+   "Nada, falta o WHERE",
+   "Zera o preço de TODOS os produtos",
+   "Dá erro de sintaxe",
+   "Atualiza só o primeiro produto"
+  ],
+  "correta": 1,
+  "explicacao": "Sem WHERE, o UPDATE vale para todas as linhas. Cuidado!",
+  "codigo": "UPDATE produtos SET preco = 0;"
+ },
+ {
+  "id": "sq07",
+  "linguagem": "sql",
+  "nivel": 2,
+  "pergunta": "Qual função conta quantas linhas existem?",
+  "opcoes": [
+   "SUM()",
+   "COUNT()",
+   "TOTAL()",
+   "LENGTH()"
+  ],
+  "correta": 1,
+  "explicacao": "COUNT(*) conta linhas. SUM() soma valores de uma coluna."
+ },
+ {
+  "id": "sq08",
+  "linguagem": "sql",
+  "nivel": 2,
+  "pergunta": "Para que serve o GROUP BY?",
+  "opcoes": [
+   "Ordenar por cidade",
+   "Agrupar e contar clientes por cidade",
+   "Remover cidades repetidas da tabela",
+   "Criar uma tabela nova"
+  ],
+  "correta": 1,
+  "explicacao": "GROUP BY junta as linhas por cidade e o COUNT conta quantas há em cada grupo.",
+  "codigo": "SELECT cidade, COUNT(*)\nFROM clientes\nGROUP BY cidade;"
+ },
+ {
+  "id": "sq09",
+  "linguagem": "sql",
+  "nivel": 2,
+  "pergunta": "Qual cláusula filtra o resultado DEPOIS do agrupamento?",
+  "opcoes": [
+   "WHERE",
+   "HAVING",
+   "FILTER",
+   "LIMIT"
+  ],
+  "correta": 1,
+  "explicacao": "WHERE filtra antes de agrupar; HAVING filtra os grupos (ex.: HAVING COUNT(*) > 5)."
+ },
+ {
+  "id": "sq10",
+  "linguagem": "sql",
+  "nivel": 2,
+  "pergunta": "Como verificar se uma coluna está vazia (nula)?",
+  "opcoes": [
+   "email = NULL",
+   "email IS NULL",
+   "email == NULL",
+   "ISNULL email"
+  ],
+  "correta": 1,
+  "explicacao": "NULL não se compara com =. Use IS NULL ou IS NOT NULL."
+ },
+ {
+  "id": "sq11",
+  "linguagem": "sql",
+  "nivel": 3,
+  "pergunta": "O que o INNER JOIN retorna?",
+  "opcoes": [
+   "Todas as linhas das duas tabelas",
+   "Só as linhas que têm correspondência nas duas tabelas",
+   "Só as linhas da tabela da esquerda",
+   "As linhas que não combinam"
+  ],
+  "correta": 1,
+  "explicacao": "INNER JOIN mantém apenas os pares que satisfazem a condição do ON."
+ },
+ {
+  "id": "sq12",
+  "linguagem": "sql",
+  "nivel": 3,
+  "pergunta": "O que este LEFT JOIN retorna?",
+  "opcoes": [
+   "Só clientes com pedidos",
+   "Todos os clientes, mesmo sem pedidos",
+   "Só pedidos sem cliente",
+   "Erro de sintaxe"
+  ],
+  "correta": 1,
+  "explicacao": "LEFT JOIN traz todos da tabela da esquerda; quando não há pedido, as colunas de p vêm NULL.",
+  "codigo": "SELECT c.nome, p.id\nFROM clientes c\nLEFT JOIN pedidos p ON p.cliente_id = c.id;"
+ },
+ {
+  "id": "sq13",
+  "linguagem": "sql",
+  "nivel": 3,
+  "pergunta": "Qual é o papel de uma PRIMARY KEY?",
+  "opcoes": [
+   "Deixar a consulta colorida",
+   "Identificar cada linha de forma única",
+   "Criptografar a tabela",
+   "Ordenar a tabela automaticamente"
+  ],
+  "correta": 1,
+  "explicacao": "A chave primária é única e não nula: cada linha tem a sua."
+ },
+ {
+  "id": "sq14",
+  "linguagem": "sql",
+  "nivel": 3,
+  "pergunta": "Como evitar SQL Injection ao montar consultas no código?",
+  "opcoes": [
+   "Concatenar o texto do usuário na query",
+   "Usar consultas parametrizadas (placeholders)",
+   "Colocar a query em maiúsculas",
+   "Usar SELECT *"
+  ],
+  "correta": 1,
+  "explicacao": "Parâmetros (?, %s, :nome) fazem o banco tratar a entrada como dado, nunca como comando."
+ },
+ {
+  "id": "hc01",
+  "linguagem": "htmlcss",
+  "nivel": 1,
+  "pergunta": "Qual tag cria o título mais importante da página?",
+  "opcoes": [
+   "<title>",
+   "<h1>",
+   "<head>",
+   "<h6>"
+  ],
+  "correta": 1,
+  "explicacao": "<h1> é o título principal do conteúdo. <title> é o texto da aba do navegador."
+ },
+ {
+  "id": "hc02",
+  "linguagem": "htmlcss",
+  "nivel": 1,
+  "pergunta": "Qual atributo define o endereço de um link?",
+  "opcoes": [
+   "src",
+   "href",
+   "link",
+   "url"
+  ],
+  "correta": 1,
+  "explicacao": "href (hypertext reference) guarda o destino do link. src é usado em <img> e <script>.",
+  "codigo": "<a ___=\"https://github.com\">GitHub</a>"
+ },
+ {
+  "id": "hc03",
+  "linguagem": "htmlcss",
+  "nivel": 1,
+  "pergunta": "Qual atributo é importante para acessibilidade em imagens?",
+  "opcoes": [
+   "title",
+   "alt",
+   "name",
+   "class"
+  ],
+  "correta": 1,
+  "explicacao": "alt descreve a imagem para leitores de tela e aparece se ela não carregar."
+ },
+ {
+  "id": "hc04",
+  "linguagem": "htmlcss",
+  "nivel": 1,
+  "pergunta": "Como selecionar no CSS um elemento com id=\"menu\"?",
+  "opcoes": [
+   ".menu",
+   "#menu",
+   "menu",
+   "*menu"
+  ],
+  "correta": 1,
+  "explicacao": "# seleciona por id e . seleciona por classe."
+ },
+ {
+  "id": "hc05",
+  "linguagem": "htmlcss",
+  "nivel": 1,
+  "pergunta": "Qual propriedade muda a cor do texto?",
+  "opcoes": [
+   "font-color",
+   "color",
+   "text-color",
+   "background"
+  ],
+  "correta": 1,
+  "explicacao": "color muda a cor do texto. background-color muda o fundo."
+ },
+ {
+  "id": "hc06",
+  "linguagem": "htmlcss",
+  "nivel": 2,
+  "pergunta": "Qual a ordem do box model, de dentro para fora?",
+  "opcoes": [
+   "margin, border, padding, conteúdo",
+   "conteúdo, padding, border, margin",
+   "padding, conteúdo, margin, border",
+   "conteúdo, margin, padding, border"
+  ],
+  "correta": 1,
+  "explicacao": "Conteúdo → padding (espaço interno) → border → margin (espaço externo)."
+ },
+ {
+  "id": "hc07",
+  "linguagem": "htmlcss",
+  "nivel": 2,
+  "pergunta": "O que o box-sizing: border-box faz?",
+  "opcoes": [
+   "Remove a borda",
+   "Faz width incluir padding e borda",
+   "Centraliza a caixa",
+   "Arredonda os cantos"
+  ],
+  "correta": 1,
+  "explicacao": "Com border-box, a largura declarada já inclui padding e borda. Muito mais previsível."
+ },
+ {
+  "id": "hc08",
+  "linguagem": "htmlcss",
+  "nivel": 2,
+  "pergunta": "Como centralizar um item na horizontal e vertical com flexbox?",
+  "opcoes": [
+   "text-align: center;",
+   "justify-content: center; align-items: center;",
+   "margin: center;",
+   "float: center;"
+  ],
+  "correta": 1,
+  "explicacao": "justify-content alinha no eixo principal e align-items no eixo cruzado.",
+  "codigo": ".pai {\n  display: flex;\n  ???\n}"
+ },
+ {
+  "id": "hc09",
+  "linguagem": "htmlcss",
+  "nivel": 2,
+  "pergunta": "Qual seletor tem MAIS prioridade (especificidade)?",
+  "opcoes": [
+   "p",
+   ".texto",
+   "#principal",
+   "*"
+  ],
+  "correta": 2,
+  "explicacao": "id > classe > tag > universal."
+ },
+ {
+  "id": "hc10",
+  "linguagem": "htmlcss",
+  "nivel": 2,
+  "pergunta": "Qual tag é semântica para o rodapé da página?",
+  "opcoes": [
+   "<bottom>",
+   "<footer>",
+   "<div class=\"footer\">",
+   "<end>"
+  ],
+  "correta": 1,
+  "explicacao": "Tags semânticas (header, nav, main, footer) ajudam SEO e acessibilidade."
+ },
+ {
+  "id": "hc11",
+  "linguagem": "htmlcss",
+  "nivel": 3,
+  "pergunta": "O que faz esta media query?",
+  "opcoes": [
+   "Esconde o menu em telas com até 600px",
+   "Esconde o menu em telas maiores que 600px",
+   "Limita o menu a 600px",
+   "Dá erro"
+  ],
+  "correta": 0,
+  "explicacao": "max-width: 600px aplica as regras quando a tela tem 600px ou menos (celulares).",
+  "codigo": "@media (max-width: 600px) {\n  .menu { display: none; }\n}"
+ },
+ {
+  "id": "hc12",
+  "linguagem": "htmlcss",
+  "nivel": 3,
+  "pergunta": "Qual a diferença entre position: absolute e fixed?",
+  "opcoes": [
+   "Nenhuma",
+   "absolute é relativo ao ancestral posicionado; fixed é relativo à janela",
+   "fixed só funciona em imagens",
+   "absolute fica fixo ao rolar a página"
+  ],
+  "correta": 1,
+  "explicacao": "fixed fica preso na tela mesmo ao rolar; absolute se posiciona em relação ao ancestral com position definida."
+ },
+ {
+  "id": "hc13",
+  "linguagem": "htmlcss",
+  "nivel": 3,
+  "pergunta": "Quantas colunas este grid cria?",
+  "opcoes": [
+   "1",
+   "3",
+   "4",
+   "Depende do conteúdo"
+  ],
+  "correta": 1,
+  "explicacao": "repeat(3, 1fr) cria 3 colunas de tamanhos iguais.",
+  "codigo": ".grade {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n}"
+ },
+ {
+  "id": "hc14",
+  "linguagem": "htmlcss",
+  "nivel": 3,
+  "pergunta": "Para que serve uma variável CSS como --cor-principal?",
+  "opcoes": [
+   "Só funciona em JavaScript",
+   "Reutilizar um valor em vários lugares com var(--cor-principal)",
+   "Criar animações",
+   "Importar fontes"
+  ],
+  "correta": 1,
+  "explicacao": "Custom properties evitam repetir valores e facilitam temas (ex.: modo escuro)."
+ }
+]
