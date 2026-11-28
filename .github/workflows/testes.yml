@@ -1,0 +1,20 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - name: Confere se o Codigo.gs está atualizado
+        run: |
+          npm run build:apps-script
+          git diff --exit-code apps-script/Codigo.gs
