@@ -5,24 +5,24 @@
 Jogo de perguntas de programação para iniciantes, com **ranking online**, vidas, combo, poderes, XP e conquistas.
 Junta meus quizzes de JavaScript e Python e adiciona **SQL** e **HTML & CSS**.
 
-🎮 **Jogue aqui:** https://isaac-andrade07.github.io/code-quiz-arena
+**Jogue aqui:** https://isaac-andrade07.github.io/code-quiz-arena
 
-## ✨ Como funciona o jogo
+## Como funciona o jogo
 
 | | |
 |---|---|
-| 🌐 **Linguagens** | JavaScript, Python, SQL, HTML & CSS ou Mista. São 70 perguntas em 3 níveis de dificuldade |
-| 🎯 **Clássico** | 10 perguntas, 3 vidas e 20s por pergunta, com a dificuldade subindo |
-| ❤️ **Sobrevivência** | Perguntas até acabarem as 3 vidas (15s cada) |
-| ⚡ **Relâmpago** | 60 segundos para acertar o máximo possível |
-| 🔥 **Combo** | 3 seguidas dão x1,5, 5 dão x2 e 8 dão x3 |
-| ✂️⏱️⏭️ **Poderes** | 50/50, +10 segundos e Pular (1 de cada por partida) |
-| 🎖️ **Progressão** | XP, níveis, 10 conquistas e histórico de partidas |
-| 🏆 **Ranking online** | Top 10 por modo e linguagem, salvo em uma planilha do Google |
+| **Linguagens** | JavaScript, Python, SQL, HTML & CSS ou Mista. São 70 perguntas em 3 níveis de dificuldade |
+| **Clássico** | 10 perguntas, 3 vidas e 20s por pergunta, com a dificuldade subindo |
+| **Sobrevivência** | Perguntas até acabarem as 3 vidas (15s cada) |
+| **Relâmpago** | 60 segundos para acertar o máximo possível |
+| **Combo** | 3 seguidas dão x1,5, 5 dão x2 e 8 dão x3 |
+| **Poderes** | 50/50, +10 segundos e Pular (1 de cada por partida) |
+| **Progressão** | XP, níveis, 10 conquistas e histórico de partidas |
+| **Ranking online** | Top 10 por modo e linguagem, salvo em uma planilha do Google |
 
 Também tem explicação depois de cada resposta, revisão dos erros, efeitos sonoros, atalhos de teclado (1 a 4, Enter, Q, W e E) e layout para celular.
 
-## 🛡️ Ranking à prova de trapaça
+## Ranking à prova de trapaça
 
 O navegador **não manda a pontuação**. Ele manda só as respostas, e o servidor refaz a partida inteira:
 
@@ -37,7 +37,7 @@ O navegador **não manda a pontuação**. Ele manda só as respostas, e o servid
 
 Todas essas travas têm testes automatizados em `tests/servidor.test.js`.
 
-## 🧱 Arquitetura
+## Arquitetura
 
 ```
 GitHub Pages (front-end)                Google Apps Script (back-end)
@@ -77,7 +77,7 @@ npm test           # 28 testes
 
 Sem `API_URL` em `js/config.js`, o jogo funciona offline, com recordes salvos no navegador.
 
-## 🗄️ Publicar o seu próprio ranking
+## Publicar o seu próprio ranking
 
 1. Crie uma planilha no Google Sheets e abra **Extensões → Apps Script**.
 2. Rode `npm run build:apps-script` e cole o conteúdo de `apps-script/Codigo.gs`.
@@ -87,11 +87,11 @@ Sem `API_URL` em `js/config.js`, o jogo funciona offline, com recordes salvos no
 
 Cada partida vira uma linha na aba **Partidas**, com data, apelido, modo, linguagem, pontos, acertos, combo e duração.
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 HTML, CSS e JavaScript puro · Google Apps Script e Google Sheets · Node.js (`node:test`) · GitHub Actions · GitHub Pages
 
-## 👨‍💻 Autor
+## Autor
 
 **Isaac Andrade**, estudante de Análise e Desenvolvimento de Sistemas.
 [LinkedIn](https://www.linkedin.com/in/isaac-raphael-oliveira-andrade-784928313) · [GitHub](https://github.com/isaac-andrade07)
