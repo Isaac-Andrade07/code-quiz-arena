@@ -95,8 +95,8 @@
       modos.appendChild(cartao("modo", m, INFO_MODO[m].icone, M.MODOS[m].nome, INFO_MODO[m].desc));
     });
     $("status-online").textContent = window.Api.online()
-      ? "🟢 Ranking online ativo: sua pontuação vai para o ranking geral."
-      : "⚪ Ranking online desligado: seus recordes ficam salvos só neste aparelho.";
+      ? "Ranking online"
+      : "Ranking salvo neste aparelho";
   }
 
   $("form-jogo").addEventListener("submit", function (e) {
@@ -486,7 +486,7 @@
     lista.innerHTML = "";
     window.Api.ranking(modo, ling).then(function (r) {
       if ($("rank-modo").value !== modo || $("rank-ling").value !== ling) return;
-      status.textContent = r.partidas + " partidas registradas neste modo · melhor resultado de cada jogador";
+      status.textContent = r.partidas + " partidas registradas";
       lista.innerHTML = r.top.length ? r.top.map(function (x) {
         var voce = perfil.nome && x.nome.toLowerCase() === perfil.nome.toLowerCase();
         return '<li class="' + (voce ? "voce" : "") + '"><span class="nome">' + esc(x.nome) + (voce ? " (você)" : "") +
